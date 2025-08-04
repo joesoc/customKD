@@ -1,0 +1,26 @@
+FROM ubuntu:18.04
+FROM openjdk:11-jre
+
+RUN apt-get update
+RUN apt-get install unzip -y
+RUN apt-get install zip -y
+RUN apt-get install wget -y
+RUN apt-get install curl -y
+RUN apt-get install libnss3 -y
+RUN apt-get install software-properties-common -y
+RUN apt-get install libstdc++6 -y
+RUN apt-get install -y libatomic1 libx11-6 libxtst6 libxss1 libxcomposite1 libatk1.0-0 at-spi2-core libatk-adaptor cups libcairo2 libpango-1.0-0 libpci3 libsdl-pango-dev 
+RUN apt-get install -y libxcursor-dev
+RUN apt-get install -y libxrandr-dev
+RUN apt-get install -y git
+RUN apt-get install -y net-tools
+RUN apt-get install tree -y
+RUN apt-get install unixodbc unixodbc-dev --install-suggests -y --fix-missing
+RUN apt-get install odbc-postgresql -y
+RUN apt-get install python3 -y
+RUN wget https://bootstrap.pypa.io/get-pip.py 
+RUN python3 get-pip.py
+RUN pip3 install requests
+ENV LD_LIBRARY_PATH=/opt/NifiLibs
+
+WORKDIR /opt/nifi/

@@ -1,0 +1,8 @@
+
+services:
+  nifiBase: 
+    image: oren/nifi-base:latest
+    container_name: nifi_base
+    build:
+      context: ../nifiBase
+      dockerfile: dockerfile

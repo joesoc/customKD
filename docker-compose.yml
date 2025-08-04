@@ -1,0 +1,8 @@
+
+services:
+  nifiBase:
+    hostname: nifibase
+    container_name: nifiBase
+    extends:
+      file: ./dockerYAML/docker-compose.nifi.yml
+      service: nifiBase
